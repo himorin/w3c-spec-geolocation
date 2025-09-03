@@ -57,19 +57,10 @@
       </p>
     </section>
     <section id="sotd" class="updateable-rec">
-      <script class="removeOnSave">
-        function updateableRecFilter(commit) {
-          const { message } = commit;
-          // only show commits that start with Addition: or Correction:
-          return /^Addition:|^Correction:/.test(message);
-        }
-      </script>
       <p>
-        Since this specification become a W3C Recommendation on 01 September
-        2022, the following substantive additions and/or corrections have been
-        proposed:
-      </p><rs-changelog from="REC-2022" filter=
-      "updateableRecFilter"></rs-changelog>
+        This document includes <a href="#proposed-amendments">Proposed Amendments</a> 
+        to the current <a href="">W3C Recommendation dated </a>.
+      </p>
       <p>
         A more detailed list of changes can be found in section
         [[[#changelog]]]. Reviewers of the document can identify candidate
@@ -1496,10 +1487,74 @@
         Wilde, Matt Womer, and Mohamed Zergaoui.
       </p>
     </section>
+    <section class="appendix" id="proposed-amendments">
+      <h2>
+        Proposed Amendments
+      </h2>
+      <p>
+        Since this specification become a <a href="https://www.w3.org/TR/2022/REC-geolocation-20220901/">W3C Recommendation on 01 September 2022</a>, 
+        the following <a href="https://www.w3.org/policies/process/#proposed-amendments">substantive additions and/or corrections</a> have been proposed: 
+      </p>
+      <ul>
+c1        Correction: Updated reference to the global object to use this for consistency in error handling within geolocation retrieval. 
+c2        Correction: Simplified reference to the global object in the method steps for checking document's activity status. 
+c7 #157       Correction: Added missing step to handle non-secure contexts. 
+c8 #153        Correction: Updated to ensure that the algorithm terminates immediately if a valid cached position is used, avoiding unnecessary steps. 
+c9 #153       Correction: We now use a map to represent the position data. Clarified the units and reference systems for latitude, longitude, and altitude, ensuring consistency with the updated attribute definitions. Updated the descriptions of the speed and heading to specify measurement units and conditions for null values, aligning with the overall enhancements to attribute accuracy and clarity. 
+a1        Addition: Introduce a toJSON() method to allow the GeolocationPosition object to be easily converted into a JSON representation, facilitating interoperability and ease of use in web applications. 
+c3 #138       Correction: To improve clarity and precision, the description of latitude and longitude attributes has been updated to specify that these are real numbers in degrees according to the [WGS84] geodetic system, instead of just stating "decimal degrees." 
+a3 #162        Addition: To improve clarity and precision, a description of the accuracy attribute has been added, defining it as meters of radius. 
+a2        Addition: Extend the toJSON() method functionality to the GeolocationCoordinates object, allowing it to be serialized into a JSON format which enhances data handling and integration capabilities in web applications. 
+c4 #153       Correction: Constructor now takes a map of position data, a timestamp, and a boolean indicating high accuracy as arguments. We iterate over the map to set the attributes of the GeolocationCoordinates. 
+c6 #157       Correction: Updated the description of the PERMISSION_DENIED constant to clarify the reasons for permission denial, including non-secure context and user denials. 
+
+#173 c9-update        <li><a href="https://github.com/w3c/geolocation/commit/9d5829e">Correction: Use null instead of NaN when stationary</a> (<a href="https://github.com/w3c/geolocation/pull/173">#173</a>)</li>
+#153 c8, c9, c4,        <li><a href="https://github.com/w3c/geolocation/commit/22ed7a4">Correction: Update acquisition algorithm to define data types and handle cached positions #153</a></li>
+#162 a3        <li><a href="https://github.com/w3c/geolocation/commit/a30d713">Addition: Define units for accuracy</a> (<a href="https://github.com/w3c/geolocation/pull/162">#162</a>)</li>
+#157 c7, c6        <li><a href="https://github.com/w3c/geolocation/commit/c2fdd74">Correction: check for non-secure contexts</a> (<a href="https://github.com/w3c/geolocation/pull/157">#157</a>)</li>
+#147 x 5        <li><a href="https://github.com/w3c/geolocation/commit/09b48e6">Addition: expose .toJSON() on GeolocationCoordinates + GeolocationPos…</a></li>
+#138 c3        <li><a href="https://github.com/w3c/geolocation/commit/74b1dd0">Correction: Clarify units and reference geodetic system for latitude …</a></li>
+      </ul>
+    </section>
+<!-- copied from previous SoTD, keep for next batch
+    <section class="appendix" id="candidate-amendments">
+      <h2>
+        Candidate Amendments
+      </h2>
+      <script class="removeOnSave">
+        function updateableRecFilter(commit) {
+          const { message } = commit;
+          // only show commits that start with Addition: or Correction:
+          return /^Addition:|^Correction:/.test(message);
+        }
+      </script>
+      <p>
+        Since its publication as a <a href="">W3C Recommendation in XXXX-XX</a>, 
+        the following <a href="https://www.w3.org/policies/process/#candidate-changes">substantive additions and/or corrections</a> have been
+        proposed:
+      </p><rs-changelog from="REC-20XX" filter=
+      "updateableRecFilter"></rs-changelog>
+    </section>
+-->
     <section class="informative" id="changelog">
       <h2>
         Change log
       </h2>
+      <section class="informative" id="changelog-rec1-rec2">
+        <h3>
+          Changes
+        </h3>
+        <p>
+          Since publication of the 
+        </p>
+        <ul>
+          <li>Name of this specification changed to Geolocation from Geolocation API (<a href="https://github.com/w3c/geolocation/pull/164">#164</a>)</li>
+        </ul>
+      </section>
+      <section class="informative" id="changelog-fpwd-rec1">
+        <h3>
+
+        </h3>
       <p>
         Since First Public Working Draft in 2021, <cite>Geolocation</cite> has
         received the following normative changes:
@@ -1546,6 +1601,7 @@
         from `NavigatorGeolocation*` to just `Geolocation*`.
         </li>
       </ul>
+      </section>
       <p>
         See the <a href=
         "https://github.com/w3c/geolocation/commits/gh-pages">commit
